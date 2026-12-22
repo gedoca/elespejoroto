@@ -10,7 +10,9 @@
 <meta property="og:description" content="Despiertas flotando en el mar y no recuerdas quién eres. Juega la demo gratis.">
 <meta name="robots" content="noindex"><!-- quitar esta línea el día del lanzamiento -->
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://gedoca.github.io/elespejoroto/img/compartir.jpg"><!-- al enlazar el dominio, cambiar esta dirección -->
+<meta property="og:image" content="https://elespejorotojuego.com/img/compartir.jpg">
+<meta property="og:url" content="https://elespejorotojuego.com/">
+<link rel="canonical" href="https://elespejorotojuego.com/">
 <style>
 @font-face{font-family:Almendra;font-weight:700;font-display:swap;src:url(fuentes/almendra-700.woff2)}
 @font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fuentes/alegreya-sans-400.woff2)}
@@ -192,8 +194,7 @@ nav .marca{font:700 21px/1 Almendra,serif;margin-right:auto}nav .b{padding:8px 1
     <p style="margin-top:14px;font-size:20px"><b>Quien colabora recibe el juego completo cuando salga.</b></p>
     <p style="margin-top:18px"><b>Tu aporte se usa para:</b></p>
     <ul><li>ilustrar y animar las tres islas y sus personajes;</li><li>grabar las voces con personas;</li><li>producir la música;</li><li>programar, probar y publicar el juego.</li></ul>
-    <p style="margin-top:22px"><b>¿No puedes aportar dinero?</b> Juega la demo y pásasela a alguien. Eso también lo mueve.</p>
-    <p style="margin-top:14px"><button class="b linea" id="copiar">Copiar el enlace para compartir</button></p>
+    <p style="margin-top:22px"><b>No todo aporte es dinero.</b> También puedes sumar tu voz, tu oficio o tu tiempo. <a href="#maneras">Mira de qué maneras.</a></p>
   </div>
   <div class="caja"><h3>Elige tu aporte</h3>
     <form id="aporte"><fieldset class="montos" id="montos"><legend hidden>Monto en dólares</legend></fieldset>
@@ -202,6 +203,30 @@ nav .marca{font:700 21px/1 Almendra,serif;margin-right:auto}nav .b{padding:8px 1
     <p class="chico" id="aviso" role="status"></p>
     <div id="otros"></div>
   </div>
+</div></section>
+
+<style>
+#maneras{background:#fff4d6;color:var(--tinta)}#maneras :focus-visible{outline-color:var(--vino)}
+#modos{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0 0 20px}#modos legend{font-weight:700;padding:0;margin-bottom:10px}
+#modos label{position:relative;cursor:pointer}#modos input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#modos span{display:flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:10px;background:var(--arena);font-weight:700}
+#modos input:checked+span{background:var(--vino);color:#fff}#modos input:focus-visible+span{outline:3px solid var(--vino);outline-offset:3px}
+.campo textarea{display:block;width:100%;margin-top:4px;padding:10px 14px;border:2px solid #b98f45;border-radius:10px;background:#fff;color:var(--tinta);font:18px/1.4 "Alegreya Sans",sans-serif;resize:vertical}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:560px){.par{grid-template-columns:1fr}}
+#maneras .ok{display:flex;gap:10px;align-items:start;margin:2px 0 16px}#maneras .ok input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--vino)}
+</style>
+<section class="banda" id="maneras"><div class="dos">
+  <div><h2>Hay muchas maneras de aportar</h2>
+    <p style="margin-top:18px;font-size:20px">Este juego se arma entre varios. Si tienes ganas de ser parte, cuéntanos qué te gustaría traer.</p>
+    <p style="margin-top:14px;font-size:20px"><b>Nos comunicamos contigo al correo que dejes al aportar.</b> Si aportas por PayPal, usamos el correo de tu cuenta.</p>
+    <p style="margin-top:22px">Y si lo tuyo es compartir, juega la demo y pásasela a alguien. Eso también lo mueve.</p>
+    <p style="margin-top:14px"><button class="b linea" id="copiar">Copiar el enlace para compartir</button></p></div>
+  <form id="f-modo"><fieldset id="modos"><legend>¿Qué te gustaría aportar?</legend></fieldset>
+    <div class="par"><label class="campo" for="o-nombre">Tu nombre<input id="o-nombre" autocomplete="given-name"></label>
+    <label class="campo" for="o-correo">Tu correo<input id="o-correo" type="email" required autocomplete="email"></label></div>
+    <label class="campo" for="o-mensaje">Cuéntanos un poco<textarea id="o-mensaje" rows="3"></textarea></label>
+    <label class="ok" for="o-ok"><input id="o-ok" type="checkbox" required> Acepto que me escriban. Si soy menor de edad, este correo es de un adulto que me acompaña.</label>
+    <button class="b vino">Quiero aportar</button><p id="r-modo" role="status" style="margin-top:12px"></p></form>
 </div></section>
 
 <style>
@@ -285,7 +310,7 @@ $('montos').insertAdjacentHTML('beforeend', C.montos.map(m => `<label><input typ
 const pintar = () => {
   $('pagar').textContent = C.paypalMe || C.paypalCorreo ? `Aportar US$${monto} con PayPal` : 'PayPal: pronto';
   $('pagar').disabled = !(C.paypalMe || C.paypalCorreo);
-  $('aviso').textContent = C.paypalMe || C.paypalCorreo ? 'Se abre PayPal en otra pestaña. Puedes pagar con tu cuenta o, según el país, con tarjeta.' : 'Los aportes por PayPal se abren muy pronto.';
+  $('aviso').textContent = C.paypalMe || C.paypalCorreo ? 'Se abre PayPal en otra pestaña. Puedes pagar con tu cuenta o, según el país, con tarjeta. Te escribimos al correo de tu cuenta.' : 'Los aportes por PayPal se abren muy pronto.';
 };
 $('montos').onchange = e => { monto = +e.target.value; $('otro').value = ''; pintar(); };
 $('otro').oninput = e => {
@@ -316,27 +341,47 @@ for (const o of C.otros) {
 }
 $('copiar').onclick = e => copiar(location.href.split('#')[0], e.currentTarget);
 
-// EL CORREO: va a la misma planilla que usa el juego
-const correo = () => { $('a-enviar').disabled = !C.planilla; if (!C.planilla) $('a-enviar').textContent = 'Pronto'; else $('a-enviar').textContent = 'Quiero saber cómo sigue'; };
-$('f-aviso').onsubmit = async e => {
+// LOS FORMULARIOS: van a la misma planilla que usa el juego. Mientras no haya planilla, se abre el correo
+// de la persona con el mensaje ya escrito.
+const MODOS = ['Dinero', 'Mi voz', 'Música', 'Ilustración o animación', 'Programación', 'Probar el juego', 'Traducción', 'Difusión', 'Llevarlo a mi escuela o grupo', 'Otra cosa'];
+$('modos').insertAdjacentHTML('beforeend', MODOS.map((m, i) => `<label><input type="checkbox" id="modo-${i}" value="${m}"><span>${m}</span></label>`).join(''));
+async function escribir(form, aviso, datos, asunto, gracias) {
+  if (C.planilla) {
+    try {
+      await fetch(C.planilla, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ tipo: 'contacto', consiente: true, juego: document.title, ...datos }) });
+      form.reset(); aviso.textContent = gracias;
+    } catch (err) { aviso.textContent = 'No se pudo enviar. Prueba de nuevo en un rato.'; }
+    return;
+  }
+  const para = C.contacto || C.paypalCorreo;
+  const texto = [`Nombre: ${datos.nombre}`, `Correo: ${datos.email}`, datos.mas].filter(Boolean).join('\n');
+  const a = document.createElement('a');
+  a.href = `mailto:${para}?subject=${encodeURIComponent(document.title + ': ' + asunto)}&body=${encodeURIComponent(texto)}`;
+  document.body.append(a); a.click(); a.remove();
+  aviso.textContent = `Se abrió tu correo con el mensaje listo: solo falta que lo envíes. Si no se abrió, escríbenos a ${para}.`;
+}
+$('f-modo').onsubmit = e => {
   e.preventDefault();
-  if (!C.planilla) return;
-  try {
-    await fetch(C.planilla, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ tipo: 'contacto', nombre: $('a-nombre').value.trim(), email: $('a-correo').value.trim().toLowerCase(), origen: 'web', consiente: true, juego: document.title }) });
-    $('f-aviso').reset(); $('r-aviso').textContent = 'Listo. Te escribimos cuando haya novedades.';
-  } catch (err) { $('r-aviso').textContent = 'No se pudo enviar. Prueba de nuevo en un rato.'; }
+  const modos = [...document.querySelectorAll('#modos input:checked')].map(x => x.value).join(', '), mensaje = $('o-mensaje').value.trim();
+  escribir(e.target, $('r-modo'), { nombre: $('o-nombre').value.trim(), email: $('o-correo').value.trim().toLowerCase(), origen: 'web: quiere aportar',
+    mas: [modos && 'Quiere aportar: ' + modos, mensaje].filter(Boolean).join('\n') }, 'quiero aportar', 'Gracias. Te escribimos a ese correo.');
+};
+$('f-aviso').onsubmit = e => {
+  e.preventDefault();
+  escribir(e.target, $('r-aviso'), { nombre: $('a-nombre').value.trim(), email: $('a-correo').value.trim().toLowerCase(), origen: 'web' },
+    'quiero saber cómo sigue', 'Listo. Te escribimos cuando haya novedades.');
 };
 if (C.contacto) {
   $('borrar').textContent = ` Para pedir que borremos tus datos, escribe a ${C.contacto}.`;
   const a = document.createElement('a'); a.href = 'mailto:' + C.contacto; a.textContent = C.contacto; $('correo').append(a);
 }
-pintar(); correo();
+pintar();
 
 // lo que ya esté configurado en el juego no hace falta repetirlo aquí
 if (!enClaude && location.protocol !== 'file:' && !(C.planilla && C.paypalMe))
   import(new URL(C.juego + 'src/config.js', location.href).href).then(({ CONFIG }) => {
-    C.planilla ||= CONFIG.planilla; C.paypalMe ||= CONFIG.aportes?.paypalMe || ''; pintar(); correo();
+    C.planilla ||= CONFIG.planilla; C.paypalMe ||= CONFIG.aportes?.paypalMe || ''; pintar();
   }).catch(() => {});
 }
 </script>
