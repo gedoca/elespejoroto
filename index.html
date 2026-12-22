@@ -274,7 +274,8 @@ footer{background:var(--hondo);padding:34px max(5vw,20px)}footer div{max-width:1
 </div></section>
 <footer><div><b>El Espejo Roto</b><template data-abierta><a href="#jugar">Jugar la demo</a></template><a href="#colaborar">Colaborar</a><a href="https://germandoin.com">germandoin.com</a><span id="correo"></span></div></footer>
 
-<script src="config.js"></script>
+<!-- config.js se pide de nuevo cada minuto, para que los cambios se vean enseguida y no quede uno viejo guardado -->
+<script>document.write('<script src="config.js?' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>
 <script>
 {
 const C = window.PAGINA, $ = id => document.getElementById(id);
