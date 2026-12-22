@@ -44,7 +44,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url), dir = u.origin + u.pathname;
   if (e.request.method !== 'GET' || !dir.startsWith(BASE)) return;
   let ruta = decodeURIComponent(dir.slice(BASE.length));
-  if (ruta === 'sw.js' || ruta === 'llave.json' || ruta.startsWith('c/')) return;
+  if (ruta === 'sw.js' || ruta === 'llave.json' || ruta.startsWith('c/') || ruta.startsWith('app/')) return; // app/ va sin cifrar: el ícono y la ficha
   const entrada = ruta === '' || ruta === 'index.html';
   if (entrada) ruta = 'index.html';
   e.respondWith(servir(e.request, ruta, entrada));
