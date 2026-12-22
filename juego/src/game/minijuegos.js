@@ -350,9 +350,11 @@ async function aportar(g, el, monto, datos, perfil) {
     return;
   }
   if (ap.paypalMe || ap.paypalCorreo) {
-    Nube.enviar('aporte', { ...datos(), monto: valor, moneda: ap.moneda, estado: 'fue a PayPal', ...perfil });
+    // PayPal avisa a la planilla cuando se paga (notify_url) y confirma la fila que tiene esta referencia
+    const referencia = 'juego-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    Nube.enviar('aporte', { ...datos(), monto: valor, moneda: ap.moneda, estado: 'fue a PayPal', referencia, ...perfil });
     window.open(ap.paypalMe ? `https://www.paypal.com/paypalme/${encodeURIComponent(ap.paypalMe)}/${valor}${ap.moneda}`
-      : 'https://www.paypal.com/cgi-bin/webscr?' + new URLSearchParams({ cmd: '_xclick', business: ap.paypalCorreo, item_name: `${CONFIG.titulo}: aporte`, amount: valor, currency_code: ap.moneda, no_shipping: 1 }),
+      : 'https://www.paypal.com/cgi-bin/webscr?' + new URLSearchParams({ cmd: '_xclick', business: ap.paypalCorreo, item_name: `${CONFIG.titulo}: aporte`, amount: valor, currency_code: ap.moneda, no_shipping: 1, charset: 'utf-8', custom: referencia, ...(CONFIG.planilla && { notify_url: CONFIG.planilla }) }),
       '_blank', 'noopener');
     msg.textContent = 'Gracias. Se abrió PayPal en otra pestaña.';
   }

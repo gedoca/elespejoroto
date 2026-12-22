@@ -209,6 +209,9 @@ nav .marca{font:700 21px/1 Almendra,serif;margin-right:auto}nav .b{padding:8px 1
   <div class="caja"><h3>Elige tu aporte</h3>
     <form id="aporte"><fieldset class="montos" id="montos"><legend hidden>Monto en dólares</legend></fieldset>
       <label class="campo" for="otro">Otro monto, en dólares<input id="otro" type="number" min="1" step="1" inputmode="numeric" placeholder="Por ejemplo, 35"></label>
+      <div class="par"><label class="campo" for="p-nombre">Tu nombre<input id="p-nombre" autocomplete="given-name"></label>
+      <label class="campo" for="p-correo">Tu correo<input id="p-correo" type="email" required autocomplete="email"></label></div>
+      <p class="chico" style="margin:0 0 14px">A este correo te enviamos el juego completo y te contamos cómo va. Si eres menor de edad, pídele a un adulto que haga el aporte.</p>
       <button class="b vino" id="pagar">Aportar</button></form>
     <p class="chico" id="aviso" role="status"></p>
     <div id="otros"></div>
@@ -228,7 +231,7 @@ nav .marca{font:700 21px/1 Almendra,serif;margin-right:auto}nav .b{padding:8px 1
 <section class="banda" id="maneras"><div class="dos">
   <div><h2>Hay muchas maneras de aportar</h2>
     <p style="margin-top:18px;font-size:20px">Este juego se arma entre varios. Si tienes ganas de ser parte, cuéntanos qué te gustaría traer.</p>
-    <p style="margin-top:14px;font-size:20px"><b>Nos comunicamos contigo al correo que dejes al aportar.</b> Si aportas por PayPal, usamos el correo de tu cuenta.</p>
+    <p style="margin-top:14px;font-size:20px"><b>Nos comunicamos contigo al correo que dejes al aportar.</b></p>
     <p style="margin-top:22px">Y si lo tuyo es compartir, pásale esta página a alguien. Eso también lo mueve.</p>
     <p style="margin-top:14px"><button class="b linea" id="copiar">Copiar el enlace para compartir</button></p></div>
   <form id="f-modo"><fieldset id="modos"><legend>¿Qué te gustaría aportar?</legend></fieldset>
@@ -267,9 +270,9 @@ footer{background:var(--hondo);padding:34px max(5vw,20px)}footer div{max-width:1
 <section class="banda" id="preguntas"><h2 style="margin-bottom:24px">Preguntas</h2><div>
   <details data-espera><summary>¿Cuándo se puede jugar?</summary><p>La demo gratuita sale el <span id="p-fecha">31 de diciembre</span>. Cuenta el comienzo de la historia y dura cerca de media hora.</p></details>
   <details><summary>¿Cuándo sale el juego completo?</summary><p>Todavía no hay fecha. Depende en buena parte de lo que se reúna. Quienes dejen su correo se enteran primero.</p></details>
-  <details><summary>¿Qué recibo si colaboro?</summary><p>El juego completo, cuando esté terminado. Te escribimos al correo de tu cuenta de PayPal. Mientras tanto, tu aporte es lo que permite construirlo.</p></details>
+  <details><summary>¿Qué recibo si colaboro?</summary><p>El juego completo, cuando esté terminado. Te escribimos al correo que dejes al aportar. Mientras tanto, tu aporte es lo que permite construirlo.</p></details>
   <details><summary>¿Necesito instalar algo o saber jugar?</summary><p>No. Funciona en el navegador, en la computadora o en el teléfono. No hay puntajes ni reflejos difíciles, y no se puede perder.</p></details>
-  <details><summary>¿Qué datos se guardan?</summary><p>La partida queda en tu equipo. Si dejas tu correo, guardamos tu nombre, tu correo y una copia de la partida, que incluye las decisiones que tomaste, para que puedas seguirla en otro lado y para escribirte sobre el juego. Los pagos los procesa PayPal: aquí no vemos los datos de tu tarjeta.<span id="borrar"></span></p></details>
+  <details><summary>¿Qué datos se guardan?</summary><p>La partida queda en tu equipo. Si dejas tu correo, guardamos tu nombre, tu correo y una copia de la partida, que incluye las decisiones que tomaste, para que puedas seguirla en otro lado y para escribirte sobre el juego. Si aportas, guardamos también el monto y la confirmación del pago. Los pagos los procesa PayPal: aquí no vemos los datos de tu tarjeta.<span id="borrar"></span></p></details>
   <details><summary>¿Y si algo me toca de cerca?</summary><p>Puede pasar: habla de cosas humanas. Es un juego, no una terapia, y no reemplaza el acompañamiento de una persona. Si algo te mueve mucho, búscate a alguien de confianza o a un profesional para conversarlo.</p></details>
 </div></section>
 <footer><div><b>El Espejo Roto</b><template data-abierta><a href="#jugar">Jugar la demo</a></template><a href="#colaborar">Colaborar</a><a href="https://germandoin.com">germandoin.com</a><span id="correo"></span></div></footer>
@@ -351,7 +354,7 @@ $('montos').insertAdjacentHTML('beforeend', C.montos.map(m => `<label><input typ
 const pintar = () => {
   $('pagar').textContent = C.paypalMe || C.paypalCorreo ? `Aportar US$${monto} con PayPal` : 'PayPal: pronto';
   $('pagar').disabled = !(C.paypalMe || C.paypalCorreo);
-  $('aviso').textContent = C.paypalMe || C.paypalCorreo ? 'Se abre PayPal en otra pestaña. Puedes pagar con tu cuenta o, según el país, con tarjeta. Te escribimos al correo de tu cuenta.' : 'Los aportes por PayPal se abren muy pronto.';
+  $('aviso').textContent = C.paypalMe || C.paypalCorreo ? 'Se abre PayPal en otra pestaña. Puedes pagar con tu cuenta o, según el país, con tarjeta.' : 'Los aportes por PayPal se abren muy pronto.';
 };
 $('montos').onchange = e => { monto = +e.target.value; $('otro').value = ''; pintar(); };
 $('otro').oninput = e => {
@@ -362,8 +365,12 @@ $('otro').oninput = e => {
 $('aporte').onsubmit = e => {
   e.preventDefault();
   if (!C.paypalMe && !C.paypalCorreo) return;
+  // La fila queda anotada con una referencia; cuando se paga, PayPal avisa a la planilla (notify_url) y la confirma
+  const referencia = 'web-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  if (C.planilla) fetch(C.planilla, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ tipo: 'aporte', nombre: $('p-nombre').value.trim(), email: $('p-correo').value.trim().toLowerCase(), monto, moneda: C.moneda, estado: 'fue a PayPal', referencia }) }).catch(() => {});
   const destino = C.paypalMe ? `https://www.paypal.com/paypalme/${encodeURIComponent(C.paypalMe)}/${monto}${C.moneda}`
-    : 'https://www.paypal.com/cgi-bin/webscr?' + new URLSearchParams({ cmd: '_xclick', business: C.paypalCorreo, item_name: document.title + ': aporte', amount: monto, currency_code: C.moneda, no_shipping: 1 });
+    : 'https://www.paypal.com/cgi-bin/webscr?' + new URLSearchParams({ cmd: '_xclick', business: C.paypalCorreo, item_name: document.title + ': aporte', amount: monto, currency_code: C.moneda, no_shipping: 1, charset: 'utf-8', custom: referencia, ...(C.planilla && { notify_url: C.planilla }) });
   const a = Object.assign(document.createElement('a'), { href: destino, target: '_blank', rel: 'noopener' });
   document.body.append(a); a.click(); a.remove();
   $('aviso').textContent = 'Gracias. PayPal se abrió en otra pestaña.';
