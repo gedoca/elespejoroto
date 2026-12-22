@@ -31,6 +31,6 @@ window.PAGINA = {
   //          { nombre: 'Transferencia', para: 'Colombia', dato: 'la llave o el alias' }
   otros: [],
 
-  planilla: '',      // la dirección de Apps Script que termina en /exec (la misma del juego)
+  planilla: 'https://script.google.com/macros/s/AKfycbxI2QrSXywpeuzU3bgzVsjKsWs1_EyHBRvwsJrVc9QRihN_5ExuTsT6dt_LIrg-zM2iiA/exec',      // la dirección de Apps Script que termina en /exec (la misma del juego)
   contacto: '',      // un correo público, para preguntas y para pedir que se borren los datos
 };

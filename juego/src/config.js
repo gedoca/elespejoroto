@@ -7,7 +7,7 @@ export const CONFIG = {
 
   // La planilla de Google Drive que recibe los contactos, los aportes y las partidas guardadas.
   // Es la dirección de la "aplicación web" de Apps Script (termina en /exec). Ver docs/planilla.md.
-  planilla: '',
+  planilla: 'https://script.google.com/macros/s/AKfycbxI2QrSXywpeuzU3bgzVsjKsWs1_EyHBRvwsJrVc9QRihN_5ExuTsT6dt_LIrg-zM2iiA/exec',
 
   // Los aportes para terminar el juego.
   aportes: {
