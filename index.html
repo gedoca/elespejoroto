@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El Espejo Roto</title>
+<meta name="claude:search" content="Página web de una aventura gráfica en español, El Espejo Roto. Se juega la demo gratis, se lee la historia y el plan del juego completo, y se aporta por PayPal para terminarlo. Ilustraciones nocturnas de islas, faro y feria, en estilo de dibujo animado. Landing page, sitio del juego, campaña de financiación, donaciones.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Una aventura gráfica sobre un espejo roto y una isla donde nadie recuerda quién es. Juega la demo gratis y ayuda a terminarla.">
+<meta property="og:title" content="El Espejo Roto">
+<meta property="og:description" content="Despiertas flotando en el mar y no recuerdas quién eres. Juega la demo gratis.">
+<meta name="robots" content="noindex"><!-- quitar esta línea el día del lanzamiento -->
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gedoca.github.io/elespejoroto/img/compartir.jpg"><!-- al enlazar el dominio, cambiar esta dirección -->
+<style>
+@font-face{font-family:Almendra;font-weight:700;font-display:swap;src:url(fuentes/almendra-700.woff2)}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fuentes/alegreya-sans-400.woff2)}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fuentes/alegreya-sans-700.woff2)}
+/* Una sola paleta, la de la noche del juego: noche, mar, arena y el vino de la glorieta. */
+:root{color-scheme:dark;--noche:#0b1a42;--hondo:#071130;--mar:#12485a;--arena:#e6b965;--luz:#fbe7ae;--vino:#7c2136;--claro:#f3eee0;--tinta:#22170f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--noche);color:var(--claro);font:18px/1.55 "Alegreya Sans",Calibri,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Almendra,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:27px}
+p{margin:0;max-width:62ch}img{max-width:100%;display:block}a{color:inherit}
+.banda{padding:clamp(52px,7vw,96px) max(5vw,20px)}.banda>*{max-width:1200px;margin-inline:auto}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:10px;font:700 18px/1.2 "Alegreya Sans",sans-serif;text-decoration:none;cursor:pointer;background:var(--arena);color:var(--tinta)}
+.b:hover{background:var(--luz)}.b.linea{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.b.vino{background:var(--vino);color:#fff}.b.vino:hover{background:#97304a}
+.b[disabled]{opacity:.6;cursor:default}:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:26px;padding:8px max(5vw,20px);background:var(--hondo)}
+nav a{text-decoration:none;padding:10px 0}nav a:not(.b):hover{color:var(--luz)}
+nav .marca{font:700 21px/1 Almendra,serif;margin-right:auto}nav .b{padding:8px 18px;min-height:44px}
+@media(max-width:820px){nav a.sec{display:none}}@media(max-width:400px){nav .marca{font-size:18px}}
+.hero{position:relative;min-height:min(86vh,800px);display:flex;align-items:start;background:var(--noche) url(img/faro.webp) 78% 30%/cover}
+.hero>div{padding:clamp(48px,6vw,84px) max(5vw,20px);width:min(100%,760px)}
+.hero h1{font-size:clamp(44px,6.6vw,84px);line-height:.96;text-shadow:0 2px 18px #071130}
+.hero p{margin:22px 0 30px;font-size:clamp(19px,1.8vw,23px);max-width:34ch;text-shadow:0 1px 10px #071130}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.hero{display:block;min-height:0;background:none}.hero>div{padding:40px 20px 26px}.hero::after{content:"";display:block;aspect-ratio:1/.86;background:linear-gradient(var(--noche),transparent 24%),url(img/faro.webp) 82% 0/cover}}
+</style>
+<nav aria-label="Principal">
+  <a class="marca" href="#inicio">El Espejo Roto</a>
+  <a class="sec" href="#historia">La historia</a><a class="sec" href="#completo">El juego completo</a><a class="sec" href="#preguntas">Preguntas</a>
+  <a class="b" href="#colaborar">Colaborar</a>
+</nav>
+<header class="hero" id="inicio"><div>
+  <h1>El Espejo Roto</h1>
+  <p>Una aventura gráfica sobre una isla donde nadie recuerda quién es. Tú tampoco. Cualquier similitud con la realidad no es coincidencia.</p>
+  <div class="fila"><a class="b" href="#jugar">Jugar la demo gratis</a><a class="b linea" href="#colaborar">Ayudar a terminarlo</a></div>
+</div></header>
+
+<style>
+#jugar{background:var(--hondo)}
+.cabeza{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;margin-bottom:26px}
+#marco{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:12px}
+#marco.vivo{border-radius:0;overflow:visible}
+#marco.vivo.claude{aspect-ratio:auto;height:calc(min(1200px,90vw)*.5625 + 44px)}
+#marco iframe{width:100%;height:100%;border:0;display:block}
+#tapa{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:url(img/plaza.webp) center/cover;color:var(--tinta);padding:0}
+#tapa span{position:absolute;left:51%;top:35%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(72px,11vw,128px);aspect-ratio:1;border-radius:50%;background:var(--arena);transition:transform .2s}
+#tapa:hover span{transform:translate(-50%,-50%) scale(1.07);background:var(--luz)}#tapa svg{width:44%;margin-left:9%}
+.nota{margin-top:18px;opacity:.85;font-size:17px}
+</style>
+<section class="banda" id="jugar">
+  <div class="cabeza"><div><h2>Empieza por aquí</h2><p style="margin-top:12px">La demo cuenta el comienzo de la historia. Dura cerca de media hora y no hay manera de perder.</p></div>
+  <a class="b linea" id="aparte" href="juego/">Abrir el juego en su propia página</a></div>
+  <div id="marco"><button id="tapa" aria-label="Jugar la demo"><span><svg viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M1 1.5v21L19 12z"/></svg></span></button></div>
+  <p class="nota">Se juega con el mouse o con el dedo: mirar, tocar, hablar. En el teléfono, ábrelo en su propia página y gira la pantalla. La demo está en desarrollo: todavía faltan voces y música.</p>
+</section>
+
+<style>
+.despertar{position:relative;min-height:min(50vw,680px);display:flex;align-items:center;overflow:hidden}
+.despertar::before{content:"";position:absolute;inset:0 -14% 0 30%;background:linear-gradient(90deg,var(--noche),transparent 34%),linear-gradient(0deg,var(--noche),transparent 16%),url(img/flotando.webp) center/cover}
+.despertar div{position:relative;padding:50px max(5vw,20px);width:min(100%,calc(46% + 20px))}.despertar p{font-size:clamp(18px,1.6vw,21px);margin-top:16px}
+@media(max-width:820px){.despertar{display:block;min-height:0}.despertar::before{position:static;display:block;aspect-ratio:1/1;background:url(img/flotando.webp) 50% 30%/cover}.despertar div{padding:28px 20px 0;width:100%}}
+.vecinos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.vecinos article{display:flex;flex-direction:column}
+.escena{position:relative;height:clamp(340px,38vw,470px);border-radius:12px;overflow:hidden;background-size:cover}
+.escena img{position:absolute;bottom:-3%;left:50%;height:88%;width:auto;max-width:none;transform:translateX(-50%)}
+.vecinos blockquote{margin:16px 0 8px;font:700 24px/1.15 Almendra,serif;color:var(--luz)}
+@media(max-width:760px){.vecinos{grid-template-columns:1fr;gap:34px}.escena{height:360px}}
+</style>
+<section id="historia">
+  <div class="despertar"><div><h2>Despiertas flotando en el mar</h2>
+  <p>Llevas ropa de fiesta y un solo zapato. Las olas te dejan en una orilla llena de guirnaldas. En la plaza hay un marco dorado, enorme y vacío: anoche el Gran Espejo se rompió, y con él se fue la memoria de todos.</p>
+  <p>Muchos escaparon hacia las otras islas. Quedan tres vecinos, y cada uno tiene su propia versión de lo que pasó. ¿A quién le vas a creer?</p></div></div>
+  <div class="banda" style="padding-top:clamp(36px,5vw,60px)">
+    <h2>Tres personas, el mismo desastre</h2>
+    <div class="vecinos">
+      <article><div class="escena" style="background-image:url(img/taller.webp);background-position:32% 0"><img src="img/ingeniero.webp" alt="El ingeniero, encorvado, abraza sus planos con desconfianza" loading="lazy"></div>
+        <blockquote>«Ibas a pasar. Lo calculé.»</blockquote><p>El ingeniero vive detrás de una cerca con tres candados. Está seguro de que los demás solo complican.</p></article>
+      <article><div class="escena" style="background-image:url(img/escenario.webp);background-position:48% 0"><img src="img/cantante.webp" alt="La cantante, con vestido claro y una capa color vino bordada en oro" loading="lazy"></div>
+        <blockquote>«¡Al fin! ¡Público!»</blockquote><p>La cantante no recuerda su nombre, pero sí que nació para que la miren. No te vayas todavía: recién empieza.</p></article>
+      <article><div class="escena" style="background-image:url(img/bosque.webp);background-position:46% 0"><img src="img/lenadora.webp" alt="La leñadora, con el hacha al hombro y el ceño fruncido" loading="lazy"></div>
+        <blockquote>«Si no pasa nada, ¿qué hago?»</blockquote><p>La leñadora no sabe quién es, y dice que no le importa. Sabe lo que hay que hacer: cortar. ¿Cortar qué? ¡Todo!</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+#sentido{background:var(--vino)}.edades{margin-top:clamp(44px,6vw,80px)!important}.edades p{font-size:clamp(21px,2.1vw,27px);line-height:1.4;color:var(--luz)}
+.dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,90px);align-items:start}
+.dos p+p{margin-top:16px}@media(max-width:820px){.dos{grid-template-columns:1fr}}
+</style>
+<section class="banda" id="sentido"><div class="dos">
+  <h2>Nos cuesta vernos. A los demás, los vemos enseguida.</h2>
+  <div><p>Todos aprendimos alguna manera de protegernos: alejarnos, buscar aplauso, no parar nunca. En su momento nos cuidó. Con los años se vuelve costumbre, y terminamos creyendo que somos eso.</p>
+  <p>Solemos notar esos patrones primero en los demás. Lo que nos irrita o nos enternece de otra persona muchas veces habla también de nosotros. Los personajes de la isla están hechos de esa materia: defensas, miedos y deseos que cualquiera puede reconocer.</p>
+  <p>El juego no te explica nada de esto ni te dice cómo eres. Te invita a jugar, a reírte un poco y a preguntarte, si quieres, qué de todo eso te suena conocido.</p></div>
+</div>
+<div class="dos edades"><h2>Para todas las edades</h2>
+  <p>Está pensado especialmente para quienes están empezando a conocerse: niños, adolescentes y todos los adultos que tenemos niños y adolescentes adentro.</p></div></section>
+
+<style>
+#completo{background:var(--mar);padding-bottom:0}
+.islas{max-width:none!important;margin:34px calc(-1*max(5vw,20px)) 0!important;height:clamp(180px,31vw,560px);background:url(img/islas.webp) 50% 100%/cover}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-top:34px}.tres p{margin-top:8px}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(28px,6vw,90px);padding:44px 0 0}.sueno{padding-bottom:clamp(52px,7vw,96px)}
+.plan ul{margin:10px 0 0;padding-left:1.1em}.plan li{padding:4px 0}.plan li::marker{color:var(--arena)}
+@media(max-width:760px){.tres,.plan{grid-template-columns:1fr}}
+</style>
+<section class="banda" id="completo">
+  <h2>El juego completo: cruzar el mar</h2>
+  <p style="margin-top:16px;font-size:20px">La demo es solo el comienzo. En el horizonte hay tres islas, y en cada una vive gente que tampoco recuerda quién es.</p>
+  <div class="islas" role="img" aria-label="De izquierda a derecha, en la noche: el faro, la isla de la feria con sus luces y la cuesta, una roca oscura con un farol en la punta"></div>
+  <div class="tres">
+    <div><h3>El Faro</h3><p>Su luz barre el mar toda la noche. No está claro si guía o si vigila.</p></div>
+    <div><h3>La Feria</h3><p>Las guirnaldas siguen encendidas, como si no hubiera pasado nada.</p></div>
+    <div><h3>La Cuesta</h3><p>Una roca oscura con un farol en la punta. Alguien lo enciende cada noche.</p></div>
+  </div>
+  <div class="plan">
+    <div><h3>Lo que vas a encontrar</h3><ul><li>Nueve personajes nuevos, unidos por amores, peleas y familias que quedaron repartidas entre las islas.</li><li>Unas dos horas de historia, con humor y con misterio.</li><li>Vínculos rotos, y todo lo que inventamos para no hablar de ellos.</li><li>Una pregunta que crece con el viaje: ¿quién eres cuando nadie te lo recuerda?</li></ul></div>
+    <div><h3>En qué estamos</h3><ul><li><b>Listo:</b> la historia de la demo, el juego que la mueve, los escenarios y los tres vecinos. Se juega de principio a fin.</li><li><b>Ahora:</b> las voces, la canción original y la música de cada lugar.</li><li><b>Con tu ayuda:</b> las tres islas, sus nueve personajes y el final.</li><li><b>Más adelante:</b> una segunda parte, más grande y más libre, donde vivan todos los demás.</li></ul><p style="margin-top:12px;font-size:16px;opacity:.85">Seguimos escribiendo: algunos detalles de las islas pueden cambiar.</p></div>
+  </div>
+  <div class="dos edades sueno"><h2>El sueño: veintisiete personajes</h2>
+    <p>Queremos narrar la historia de 27 personajes y sus formas de sentir y de estar en el mundo. Ninguna es la correcta. Todas tienen algo que contar.</p></div>
+</section>
+
+<style>
+#nace .firma{margin-top:22px;font:700 24px/1.1 Almendra,serif;color:var(--luz)}
+</style>
+<section class="banda" id="nace"><div class="dos">
+  <h2>De dónde nace</h2>
+  <div><p>Este juego nace de mi pasión por las aventuras gráficas, de mi trabajo con niños y adolescentes, y de ser papá de dos hijos. Con ellos aprendí que hay cosas que son más fáciles de contar cuando estamos jugando o cuando escuchamos una historia.</p>
+  <p>Nace también de Claudio Naranjo y de su hermoso libro <cite>27 personajes en busca del ser</cite>. De ahí vienen los veintisiete: de su manera de mirar, con hondura y sin juzgar, las distintas formas que tenemos de andar por la vida.</p>
+  <p class="firma">German Doin</p></div>
+</div></section>
+
+<style>
+#metas{background:var(--hondo)}
+.suma{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:26px}.suma b{font:700 clamp(46px,6vw,72px)/1 Almendra,serif;color:var(--arena)}.suma span{font-size:20px}
+#luces{list-style:none;padding:0;margin:34px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#luces li{padding-right:20px}
+.hilo{position:relative;height:44px;margin-right:-20px}
+.hilo::before{content:"";position:absolute;inset:20px 0 auto;height:5px;background:linear-gradient(90deg,var(--arena) var(--p),#2b3d78 var(--p))}
+.hilo::after{content:"";position:absolute;right:0;top:4px;width:28px;height:36px;border-radius:45%;background:#14235a;border:3px solid #4a5c94}
+.lista .hilo::after{background:var(--luz);border-color:var(--arena);box-shadow:0 0 26px 6px #e6b96588}
+#luces h3{margin:12px 0 6px;color:var(--arena)}#luces strong{display:block;font-size:19px;line-height:1.25;margin-bottom:4px}#luces p{font-size:16px;line-height:1.45}
+@media(max-width:900px){#luces{grid-template-columns:1fr;gap:26px}#luces li{padding:0}.hilo{margin:0}}
+</style>
+<section class="banda" id="metas">
+  <h2>Cada aporte enciende una luz</h2>
+  <p style="margin-top:14px;font-size:20px">Esto es lo que podemos hacer según lo que se reúna. Cada meta se suma a la anterior.</p>
+  <p class="suma"><b id="llevamos"></b><span id="falta"></span></p>
+  <ol id="luces"></ol>
+  <p class="nota" id="al-dia"></p>
+</section>
+
+<style>
+#colaborar{background:var(--arena);color:var(--tinta)}#colaborar :focus-visible,#colaborar:focus-visible{outline-color:var(--vino)}
+#colaborar .dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:820px){#colaborar .dos{grid-template-columns:1fr}}
+#colaborar ul{margin:18px 0 0;padding-left:1.1em}#colaborar li{padding:4px 0}
+.caja{background:#fff4d6;border-radius:14px;padding:clamp(22px,3vw,36px)}
+.montos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 12px;border:0;padding:0}
+.montos label{position:relative;cursor:pointer}.montos input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.montos span{display:grid;place-items:center;height:62px;border-radius:10px;background:var(--arena);font:700 25px/1 Almendra,serif}
+.montos input:checked+span{background:var(--vino);color:#fff}.montos input:focus-visible+span{outline:3px solid var(--vino);outline-offset:3px}
+.campo{display:block;margin-bottom:14px;font-weight:700}.campo input{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 14px;border:2px solid #b98f45;border-radius:10px;background:#fff;color:var(--tinta);font:18px "Alegreya Sans",sans-serif}
+.caja .b{width:100%}.chico{font-size:16px;margin-top:12px}
+#otros{display:grid;gap:10px;margin-top:20px}#otros div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;border-top:2px solid var(--arena);padding-top:10px}#otros .b{width:auto;min-height:44px;padding:8px 16px}
+@media(max-width:400px){.montos{grid-template-columns:1fr 1fr}}
+</style>
+<section class="banda" id="colaborar"><div class="dos">
+  <div><h2>Ayúdanos a terminarlo</h2>
+    <p style="margin-top:18px;font-size:20px">El Espejo Roto lo hace un equipo muy pequeño, sin estudio ni editorial detrás. La demo es gratis. El resto lo construimos con lo que aporten quienes quieran saber cómo sigue.</p>
+    <p style="margin-top:14px;font-size:20px"><b>Quien colabora recibe el juego completo cuando salga.</b></p>
+    <p style="margin-top:18px"><b>Tu aporte se usa para:</b></p>
+    <ul><li>ilustrar y animar las tres islas y sus personajes;</li><li>grabar las voces con personas;</li><li>producir la música;</li><li>programar, probar y publicar el juego.</li></ul>
+    <p style="margin-top:22px"><b>¿No puedes aportar dinero?</b> Juega la demo y pásasela a alguien. Eso también lo mueve.</p>
+    <p style="margin-top:14px"><button class="b linea" id="copiar">Copiar el enlace para compartir</button></p>
+  </div>
+  <div class="caja"><h3>Elige tu aporte</h3>
+    <form id="aporte"><fieldset class="montos" id="montos"><legend hidden>Monto en dólares</legend></fieldset>
+      <label class="campo" for="otro">Otro monto, en dólares<input id="otro" type="number" min="1" step="1" inputmode="numeric" placeholder="Por ejemplo, 35"></label>
+      <button class="b vino" id="pagar">Aportar</button></form>
+    <p class="chico" id="aviso" role="status"></p>
+    <div id="otros"></div>
+  </div>
+</div></section>
+
+<style>
+#avisame{background:var(--hondo)}#avisame form{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#avisame .campo input{border-color:#4a5c94;background:#101f4d;color:#fff}#avisame .ok{grid-column:1/-1;display:flex;gap:10px;align-items:start;margin:2px 0 16px}
+#avisame .ok input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--arena)}#avisame .b{justify-self:start}#r-aviso{grid-column:1/-1;margin-top:12px}
+@media(max-width:560px){#avisame form{grid-template-columns:1fr}}
+</style>
+<section class="banda" id="avisame"><div class="dos">
+  <div><h2>Te avisamos cuando se abra el mar</h2><p style="margin-top:14px">Deja tu correo y te escribimos cuando haya novedades del juego. Si eres menor de edad, pídele a un adulto que deje el suyo.</p></div>
+  <form id="f-aviso"><label class="campo" for="a-nombre">Tu nombre<input id="a-nombre" autocomplete="given-name"></label>
+    <label class="campo" for="a-correo">Tu correo<input id="a-correo" type="email" required autocomplete="email"></label>
+    <label class="ok" for="a-ok"><input id="a-ok" type="checkbox" required> Acepto que me escriban sobre el juego</label>
+    <button class="b" id="a-enviar">Quiero saber cómo sigue</button><p id="r-aviso" role="status"></p></form>
+</div></section>
+
+<style>
+#quienes h3{margin-bottom:8px}#quienes .tres{padding-top:0}
+#preguntas{padding-top:0}details{border-top:2px solid #2b3d78}details:last-of-type{border-bottom:2px solid #2b3d78}
+summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:20px}details p{padding-bottom:20px}
+footer{background:var(--hondo);padding:34px max(5vw,20px)}footer div{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center}footer b{font:700 22px Almendra,serif;margin-right:auto}
+</style>
+<section class="banda" id="quienes"><h2 style="margin-bottom:30px">Quiénes lo hacemos</h2><div class="tres">
+  <div><h3>German Doin</h3><p>Idea, historia y dirección. Director de La Educación Prohibida, formador de educadores y fundador de El Año del Salto. Es counsellor gestalt-transpersonal y hace años que acompaña procesos de grupos y de jóvenes.</p></div>
+  <div><h3>Alegra</h3><p>Compone la canción original del juego. De esa sola melodía sale la música de cada lugar.</p></div>
+  <div><h3>Personas y máquinas</h3><p>Nos ayudamos con inteligencia artificial para ilustrar y programar. A los vecinos les ponen voz personas. A tu personaje, una IA: es el único que no recuerda quién es.</p></div>
+</div></section>
+<section class="banda" id="preguntas"><h2 style="margin-bottom:24px">Preguntas</h2><div>
+  <details><summary>¿Cuándo sale el juego completo?</summary><p>Todavía no hay fecha. Depende en buena parte de lo que se reúna. Quienes dejen su correo se enteran primero.</p></details>
+  <details><summary>¿Qué recibo si colaboro?</summary><p>El juego completo, cuando esté terminado. Te escribimos al correo de tu cuenta de PayPal. Mientras tanto, tu aporte es lo que permite construirlo.</p></details>
+  <details><summary>¿Necesito instalar algo o saber jugar?</summary><p>No. Funciona en el navegador, en la computadora o en el teléfono. No hay puntajes ni reflejos difíciles, y no se puede perder.</p></details>
+  <details><summary>¿Qué datos se guardan?</summary><p>La partida queda en tu equipo. Si dejas tu correo, guardamos tu nombre, tu correo y una copia de la partida, que incluye las decisiones que tomaste, para que puedas seguirla en otro lado y para escribirte sobre el juego. Los pagos los procesa PayPal: aquí no vemos los datos de tu tarjeta.<span id="borrar"></span></p></details>
+  <details><summary>¿Y si algo me toca de cerca?</summary><p>Puede pasar: habla de cosas humanas. Es un juego, no una terapia, y no reemplaza el acompañamiento de una persona. Si algo te mueve mucho, búscate a alguien de confianza o a un profesional para conversarlo.</p></details>
+</div></section>
+<footer><div><b>El Espejo Roto</b><a href="#jugar">Jugar la demo</a><a href="#colaborar">Colaborar</a><a href="https://germandoin.com">germandoin.com</a><span id="correo"></span></div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const C = window.PAGINA, $ = id => document.getElementById(id);
+const enClaude = !!window.claude?.use;
+const url = enClaude ? C.juegoClaude : C.juego;
+$('aparte').href = url;
+if (enClaude) $('aparte').target = '_blank';
+
+// EL JUEGO: se carga recién al tocar. En la web propia, en un marco; en el teléfono, en su propia página.
+$('tapa').onclick = async () => {
+  const m = $('marco');
+  if (!enClaude) {
+    if (matchMedia('(max-width:700px)').matches) { location.href = url; return; }
+    m.innerHTML = `<iframe src="${url}" title="El Espejo Roto, demo" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    m.firstChild.focus();
+    return;
+  }
+  m.classList.add('vivo', 'claude');
+  m.innerHTML = `<a class="b" href="${url}" target="_blank">Abrir la demo</a>`;
+  const embed = await window.claude.use('embed');
+  await embed?.render?.(m, { server: 'Artifacts', tool: 'render_artifact', input: { slug: url }, theme: 'dark' });
+};
+
+// LAS METAS: la barra avanza por tramos, de una luz a la siguiente (montos y textos en config.js)
+const dolares = n => 'US$' + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
+const junto = C.recaudado || 0, proxima = C.metas.find(m => junto < m.monto);
+$('llevamos').textContent = dolares(junto);
+$('falta').textContent = !proxima ? 'reunidos. Encendimos todas las luces. Gracias.'
+  : junto ? `reunidos. Faltan ${dolares(proxima.monto - junto)} para la próxima luz.` : 'reunidos. Recién empezamos: la primera luz puede ser tuya.';
+C.metas.forEach((m, i) => {
+  const desde = i ? C.metas[i - 1].monto : 0, p = Math.max(0, Math.min(1, (junto - desde) / (m.monto - desde)));
+  const li = document.createElement('li'), hilo = document.createElement('div');
+  if (p === 1) li.className = 'lista';
+  hilo.className = 'hilo'; hilo.style.setProperty('--p', p * 100 + '%');
+  const pon = (tag, t) => { const e = document.createElement(tag); e.textContent = t; li.append(e); };
+  li.append(hilo); pon('h3', dolares(m.monto)); pon('strong', m.titulo + (p === 1 ? ' · Meta alcanzada' : '')); pon('p', m.texto);
+  $('luces').append(li);
+});
+$('al-dia').textContent = `Actualizado el ${C.actualizado}. Sumamos los aportes a mano, así que pueden tardar unos días en verse.`;
+
+// LOS APORTES
+let monto = C.montos[1] ?? C.montos[0];
+$('montos').insertAdjacentHTML('beforeend', C.montos.map(m => `<label><input type="radio" name="monto" id="m-${m}" value="${m}"${m === monto ? ' checked' : ''}><span>US$${m}</span></label>`).join(''));
+const pintar = () => {
+  $('pagar').textContent = C.paypalMe || C.paypalCorreo ? `Aportar US$${monto} con PayPal` : 'PayPal: pronto';
+  $('pagar').disabled = !(C.paypalMe || C.paypalCorreo);
+  $('aviso').textContent = C.paypalMe || C.paypalCorreo ? 'Se abre PayPal en otra pestaña. Puedes pagar con tu cuenta o, según el país, con tarjeta.' : 'Los aportes por PayPal se abren muy pronto.';
+};
+$('montos').onchange = e => { monto = +e.target.value; $('otro').value = ''; pintar(); };
+$('otro').oninput = e => {
+  const v = Math.round(+e.target.value);
+  if (v < 1) return;
+  monto = v; document.querySelectorAll('[name=monto]').forEach(r => r.checked = +r.value === v); pintar();
+};
+$('aporte').onsubmit = e => {
+  e.preventDefault();
+  if (!C.paypalMe && !C.paypalCorreo) return;
+  const destino = C.paypalMe ? `https://www.paypal.com/paypalme/${encodeURIComponent(C.paypalMe)}/${monto}${C.moneda}`
+    : 'https://www.paypal.com/cgi-bin/webscr?' + new URLSearchParams({ cmd: '_xclick', business: C.paypalCorreo, item_name: document.title + ': aporte', amount: monto, currency_code: C.moneda, no_shipping: 1 });
+  const a = Object.assign(document.createElement('a'), { href: destino, target: '_blank', rel: 'noopener' });
+  document.body.append(a); a.click(); a.remove();
+  $('aviso').textContent = 'Gracias. PayPal se abrió en otra pestaña.';
+};
+const copiar = async (texto, boton) => {
+  const antes = boton.textContent;
+  try { await navigator.clipboard.writeText(texto); boton.textContent = 'Copiado'; } catch (e) { boton.textContent = texto; return; }
+  setTimeout(() => boton.textContent = antes, 1800);
+};
+for (const o of C.otros) {
+  const d = document.createElement('div'), t = document.createElement('span');
+  t.textContent = o.nombre + (o.para ? ` (${o.para})` : '') + (o.dato ? ': ' + o.dato : '');
+  const b = document.createElement(o.url ? 'a' : 'button'); b.className = 'b linea';
+  if (o.url) { b.href = o.url; b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Abrir'; } else { b.textContent = 'Copiar'; b.onclick = () => copiar(o.dato, b); }
+  d.append(t, b); $('otros').append(d);
+}
+$('copiar').onclick = e => copiar(location.href.split('#')[0], e.currentTarget);
+
+// EL CORREO: va a la misma planilla que usa el juego
+const correo = () => { $('a-enviar').disabled = !C.planilla; if (!C.planilla) $('a-enviar').textContent = 'Pronto'; else $('a-enviar').textContent = 'Quiero saber cómo sigue'; };
+$('f-aviso').onsubmit = async e => {
+  e.preventDefault();
+  if (!C.planilla) return;
+  try {
+    await fetch(C.planilla, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ tipo: 'contacto', nombre: $('a-nombre').value.trim(), email: $('a-correo').value.trim().toLowerCase(), origen: 'web', consiente: true, juego: document.title }) });
+    $('f-aviso').reset(); $('r-aviso').textContent = 'Listo. Te escribimos cuando haya novedades.';
+  } catch (err) { $('r-aviso').textContent = 'No se pudo enviar. Prueba de nuevo en un rato.'; }
+};
+if (C.contacto) {
+  $('borrar').textContent = ` Para pedir que borremos tus datos, escribe a ${C.contacto}.`;
+  const a = document.createElement('a'); a.href = 'mailto:' + C.contacto; a.textContent = C.contacto; $('correo').append(a);
+}
+pintar(); correo();
+
+// lo que ya esté configurado en el juego no hace falta repetirlo aquí
+if (!enClaude && location.protocol !== 'file:' && !(C.planilla && C.paypalMe))
+  import(new URL(C.juego + 'src/config.js', location.href).href).then(({ CONFIG }) => {
+    C.planilla ||= CONFIG.planilla; C.paypalMe ||= CONFIG.aportes?.paypalMe || ''; pintar(); correo();
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
