@@ -4,9 +4,10 @@ window.PAGINA = {
   // Dónde está el juego en la web propia (una carpeta al lado de esta página). El motor no se toca.
   juego: 'juego/',
 
-  // EL LANZAMIENTO. La cuenta regresiva llega a esta fecha (hora de Bogotá, -05:00), pero el juego no aparece solo:
+  // EL LANZAMIENTO. Vacío: la portada dice "Muy pronto". Con una fecha muestra la cuenta regresiva (hora de Bogotá, -05:00).
+  // Ejemplo: '2026-12-31T18:00:00-05:00'. Al llegar a cero el juego no aparece solo:
   // para mostrarlo en la página, poner demoAbierta en true. Mientras tanto se juega solo entrando a /juego/.
-  lanzamiento: '2026-12-31T18:00:00-05:00',
+  lanzamiento: '',
   demoAbierta: false,
 
   paypalMe: '',      // tu usuario de paypal.me, sin el https. Ejemplo: 'miusuario'
