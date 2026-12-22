@@ -9,3 +9,7 @@ Página web y demo jugable de *El Espejo Roto*, una aventura gráfica de German 
 Es un sitio estático: se publica con GitHub Pages desde la rama `main`, sin compilar nada.
 
 © German Doin. Todos los derechos reservados.
+
+## El día del lanzamiento
+1. En `config.js`, `demoAbierta: true`: se va la cuenta regresiva y aparece el juego.
+2. En `index.html`, quitar `noindex` y actualizar las dos descripciones de la cabecera, que anuncian la fecha.

@@ -4,6 +4,11 @@ window.PAGINA = {
   // Dónde está el juego en la web propia (una carpeta al lado de esta página). El motor no se toca.
   juego: 'juego/',
 
+  // EL LANZAMIENTO. La cuenta regresiva llega a esta fecha (hora de Bogotá, -05:00), pero el juego no aparece solo:
+  // para mostrarlo en la página, poner demoAbierta en true. Mientras tanto se juega solo entrando a /juego/.
+  lanzamiento: '2026-12-31T18:00:00-05:00',
+  demoAbierta: false,
+
   paypalMe: '',      // tu usuario de paypal.me, sin el https. Ejemplo: 'miusuario'
   paypalCorreo: 'germandoin@gmail.com', // la cuenta de PayPal que recibe los aportes. Se usa si paypalMe está vacío
   montos: [5, 10, 20, 50],
