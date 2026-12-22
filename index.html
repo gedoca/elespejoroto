@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://elespejorotojuego.com/img/compartir.jpg">
 <meta property="og:url" content="https://elespejorotojuego.com/">
+<link rel="icon" type="image/png" href="img/icono.png"><link rel="apple-touch-icon" href="img/icono.png">
 <link rel="canonical" href="https://elespejorotojuego.com/">
 <style>
 @font-face{font-family:Almendra;font-weight:700;font-display:swap;src:url(fuentes/almendra-700.woff2)}
@@ -40,15 +41,15 @@ nav a{text-decoration:none;padding:10px 0}nav a:not(.b):hover{color:var(--luz)}
 nav .marca{font:700 21px/1 Almendra,serif;margin-right:auto}nav .b{padding:8px 18px;min-height:44px}
 @media(max-width:820px){nav a.sec{display:none}}@media(max-width:400px){nav .marca{font-size:18px}}
 .hero{position:relative;min-height:min(86vh,800px);display:flex;align-items:start;background:linear-gradient(90deg,#071130c4,#0711308c 32%,transparent 54%),var(--noche) url(img/faro.webp) 78% 30%/cover}
-.hero>div{padding:clamp(48px,6vw,84px) max(5vw,20px);width:min(100%,760px)}
-.hero h1{font-size:clamp(44px,6.6vw,84px);line-height:.96;text-shadow:0 2px 18px #071130}
-.hero p{margin:22px 0 30px;font-size:clamp(19px,1.8vw,23px);max-width:34ch;text-shadow:0 1px 10px #071130}
+.hero>div{padding:clamp(24px,4vh,56px) max(5vw,20px);width:min(100%,800px)}
+.hero h1 img{width:min(100%,520px,47vh);min-width:min(100%,330px);height:auto;margin-left:-6px;filter:drop-shadow(0 3px 14px #071130)}
+.hero p{margin:14px 0 20px;font-size:clamp(18px,1.6vw,21px);max-width:52ch;text-shadow:0 1px 10px #071130}
 .fila{display:flex;flex-wrap:wrap;gap:12px}
-#cuenta{margin:0 0 30px;text-shadow:0 1px 10px #071130}#cuenta h2{font-size:clamp(23px,2.2vw,29px);color:var(--luz)}
+#cuenta{margin:0 0 24px;text-shadow:0 1px 10px #071130}#cuenta h2{font-size:clamp(23px,2.2vw,29px);color:var(--luz)}
 #reloj{display:flex;gap:clamp(16px,2.4vw,34px);margin:14px 0 12px}#reloj div{text-align:left}
 #reloj b{display:block;font:700 clamp(46px,5.6vw,74px)/1 Almendra,serif;color:var(--arena);font-variant-numeric:tabular-nums lining-nums;min-width:1.15em}
 #reloj span{font-size:17px}#cuenta p{margin:0;font-size:18px;max-width:none}
-@media(max-width:820px){.hero{display:block;min-height:0;background:none}.hero>div{padding:40px 20px 26px}.hero::after{content:"";display:block;aspect-ratio:1/.86;background:linear-gradient(var(--noche),transparent 24%),url(img/faro.webp) 82% 0/cover}}
+@media(max-width:820px){.hero{display:block;min-height:0;background:none}.hero>div{padding:22px 20px 26px}.hero h1 img{width:min(100%,430px);margin:0 auto}.hero::after{content:"";display:block;aspect-ratio:1/.86;background:linear-gradient(var(--noche),transparent 24%),url(img/faro.webp) 82% 0/cover}}
 </style>
 <nav aria-label="Principal">
   <a class="marca" href="#inicio">El Espejo Roto</a>
@@ -56,7 +57,7 @@ nav .marca{font:700 21px/1 Almendra,serif;margin-right:auto}nav .b{padding:8px 1
   <a class="b" href="#colaborar">Colaborar</a>
 </nav>
 <header class="hero" id="inicio"><div>
-  <h1>El Espejo Roto</h1>
+  <h1><img src="img/logo.webp" width="1200" height="823" alt="El Espejo Roto" fetchpriority="high"></h1>
   <p>Una aventura gráfica sobre una isla donde nadie recuerda quién es. Tú tampoco. Cualquier similitud con la realidad no es coincidencia.</p>
   <div id="cuenta" data-espera><h2 id="c-titulo">La demo gratuita se abre en</h2>
     <div id="reloj" role="timer" aria-label="Tiempo que falta para la demo"><div><b id="c-d">–</b><span id="c-dt">días</span></div><div><b id="c-h">–</b><span id="c-ht">horas</span></div><div><b id="c-m">–</b><span id="c-mt">minutos</span></div><div><b id="c-s">–</b><span id="c-st">segundos</span></div></div>
@@ -260,7 +261,7 @@ nav .marca{font:700 21px/1 Almendra,serif;margin-right:auto}nav .b{padding:8px 1
 #quienes h3{margin-bottom:8px}#quienes .tres{padding-top:0}
 #preguntas{padding-top:0}details{border-top:2px solid #2b3d78}details:last-of-type{border-bottom:2px solid #2b3d78}
 summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:20px}details p{padding-bottom:20px}
-footer{background:var(--hondo);padding:34px max(5vw,20px)}footer div{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center}footer b{font:700 22px Almendra,serif;margin-right:auto}
+footer{background:var(--hondo);padding:34px max(5vw,20px)}footer div{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center}footer img{width:170px;height:auto;margin-right:auto}
 </style>
 <section class="banda" id="quienes"><h2 style="margin-bottom:30px">Quiénes lo hacemos</h2><div class="tres">
   <div><h3>German Doin</h3><p>Idea, historia y dirección. Director de La Educación Prohibida, formador de educadores y fundador de El Año del Salto. Es counsellor gestalt-transpersonal y hace años que acompaña procesos de grupos y de jóvenes.</p></div>
@@ -275,7 +276,7 @@ footer{background:var(--hondo);padding:34px max(5vw,20px)}footer div{max-width:1
   <details><summary>¿Qué datos se guardan?</summary><p>La partida queda en tu equipo. Si dejas tu correo, guardamos tu nombre, tu correo y una copia de la partida, que incluye las decisiones que tomaste, para que puedas seguirla en otro lado y para escribirte sobre el juego. Si aportas, guardamos también el monto y la confirmación del pago. Los pagos los procesa PayPal: aquí no vemos los datos de tu tarjeta.<span id="borrar"></span></p></details>
   <details><summary>¿Y si algo me toca de cerca?</summary><p>Puede pasar: habla de cosas humanas. Es un juego, no una terapia, y no reemplaza el acompañamiento de una persona. Si algo te mueve mucho, búscate a alguien de confianza o a un profesional para conversarlo.</p></details>
 </div></section>
-<footer><div><b>El Espejo Roto</b><template data-abierta><a href="#jugar">Jugar la demo</a></template><a href="#colaborar">Colaborar</a><a href="https://germandoin.com">germandoin.com</a><span id="correo"></span></div></footer>
+<footer><div><img src="img/logo.webp" width="1200" height="823" alt="El Espejo Roto" loading="lazy"><template data-abierta><a href="#jugar">Jugar la demo</a></template><a href="#colaborar">Colaborar</a><a href="https://germandoin.com">germandoin.com</a><span id="correo"></span></div></footer>
 
 <!-- config.js se pide de nuevo cada minuto, para que los cambios se vean enseguida y no quede uno viejo guardado -->
 <script>document.write('<script src="config.js?' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>
