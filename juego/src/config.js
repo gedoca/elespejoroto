@@ -5,6 +5,9 @@ export const CONFIG = {
   // El título del juego: va en la pantalla de inicio, en la pestaña y en la última línea de la pantalla final.
   titulo: 'El espejo roto',
 
+  // La web del juego: el botón de la pantalla final lleva a su sección para colaborar.
+  web: 'https://elespejorotojuego.com/',
+
   // La planilla de Google Drive que recibe los contactos, los aportes y las partidas guardadas.
   // Es la dirección de la "aplicación web" de Apps Script (termina en /exec). Ver docs/planilla.md.
   planilla: 'https://script.google.com/macros/s/AKfycbxI2QrSXywpeuzU3bgzVsjKsWs1_EyHBRvwsJrVc9QRihN_5ExuTsT6dt_LIrg-zM2iiA/exec',
