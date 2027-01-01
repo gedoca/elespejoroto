@@ -6,7 +6,7 @@ export const CONFIG = {
   titulo: 'El espejo roto',
 
   // El número de versión, chiquito abajo a la derecha de la portada (igual que en src/config.js: subirlo en los dos).
-  version: 'v1.02',
+  version: 'v1.03',
 
   // La web del juego: el botón de la pantalla final lleva a su sección para colaborar.
   web: 'https://elespejorotojuego.com/',
