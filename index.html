@@ -209,7 +209,7 @@ nav .marca{font:700 19px/1 Cinzel,serif;margin-right:auto}nav .b{padding:8px 18p
     <p style="margin-top:14px;font-size:20px"><b>Quien colabora recibe el juego completo cuando salga.</b></p>
     <p style="margin-top:18px"><b>Tu aporte se usa para:</b></p>
     <ul><li>ilustrar y animar las tres islas y sus personajes;</li><li>grabar las voces con personas;</li><li>producir la música;</li><li>programar, probar y publicar el juego.</li></ul>
-    <p style="margin-top:22px"><b>No todo aporte es dinero.</b> También puedes sumar tu voz, tu oficio o tu tiempo. <a href="#maneras">Mira de qué maneras.</a></p>
+    <p style="margin-top:22px"><b>No todo aporte es dinero.</b> También puedes sumar tu voz, tu oficio, tu tiempo o tu opinión. <a href="#maneras">Mira de qué maneras.</a></p>
   </div>
   <div class="caja"><h3>Elige tu aporte</h3>
     <form id="aporte"><fieldset class="montos" id="montos"><legend hidden>Monto en dólares</legend></fieldset>
@@ -237,14 +237,15 @@ nav .marca{font:700 19px/1 Cinzel,serif;margin-right:auto}nav .b{padding:8px 18p
   <div><h2>Hay muchas maneras de aportar</h2>
     <p style="margin-top:18px;font-size:20px">Este juego se arma entre varios. Si tienes ganas de ser parte, cuéntanos qué te gustaría traer.</p>
     <p style="margin-top:14px;font-size:20px"><b>Nos comunicamos contigo al correo que dejes al aportar.</b></p>
+    <p style="margin-top:22px"><b>Tu opinión también es un aporte.</b> Si ya jugaste, o si algo de esta página te hizo pensar, <a href="#opinar">cuéntanos qué te pareció</a>. Lo que no te gustó también nos sirve.</p>
     <p style="margin-top:22px">Y si lo tuyo es compartir, pásale esta página a alguien. Eso también lo mueve.</p>
     <p style="margin-top:14px"><button class="b linea" id="copiar">Copiar el enlace para compartir</button></p></div>
   <form id="f-modo"><fieldset id="modos"><legend>¿Qué te gustaría aportar?</legend></fieldset>
     <div class="par"><label class="campo" for="o-nombre">Tu nombre<input id="o-nombre" autocomplete="given-name"></label>
     <label class="campo" for="o-correo">Tu correo<input id="o-correo" type="email" required autocomplete="email"></label></div>
-    <label class="campo" for="o-mensaje">Cuéntanos un poco<textarea id="o-mensaje" rows="3"></textarea></label>
+    <label class="campo" for="o-mensaje"><span id="o-titulo">Cuéntanos un poco</span><textarea id="o-mensaje" rows="3"></textarea></label>
     <label class="ok" for="o-ok"><input id="o-ok" type="checkbox" required> Acepto que me escriban. Si soy menor de edad, este correo es de un adulto que me acompaña.</label>
-    <button class="b vino">Quiero aportar</button><p id="r-modo" role="status" style="margin-top:12px"></p></form>
+    <button class="b vino" id="o-enviar">Quiero aportar</button><p id="r-modo" role="status" style="margin-top:12px"></p></form>
 </div></section>
 
 <style>
@@ -403,8 +404,25 @@ $('copiar').onclick = e => copiar(location.href.split('#')[0], e.currentTarget);
 
 // LOS FORMULARIOS: van a la misma planilla que usa el juego. Mientras no haya planilla, se abre el correo
 // de la persona con el mensaje ya escrito.
-const MODOS = ['Dinero', 'Mi voz', 'Música', 'Ilustración o animación', 'Programación', 'Probar el juego', 'Traducción', 'Difusión', 'Llevarlo a mi escuela o grupo', 'Otra cosa'];
+const MODOS = ['Dinero', 'Mi opinión', 'Mi voz', 'Música', 'Ilustración o animación', 'Programación', 'Probar el juego', 'Traducción', 'Difusión', 'Llevarlo a mi escuela o grupo', 'Otra cosa'];
 $('modos').insertAdjacentHTML('beforeend', MODOS.map((m, i) => `<label><input type="checkbox" id="modo-${i}" value="${m}"><span>${m}</span></label>`).join(''));
+// "Mi opinión" cambia la pregunta del mensaje y lo hace obligatorio. El enlace #opinar la deja ya elegida.
+const opina = $('modo-' + MODOS.indexOf('Mi opinión'));
+const preguntar = () => {
+  const si = opina.checked;
+  $('o-titulo').textContent = si ? '¿Qué te pareció? ¿Qué te gustó, qué te costó, qué cambiarías?' : 'Cuéntanos un poco';
+  $('o-mensaje').required = si; $('o-mensaje').rows = si ? 6 : 3;
+  $('o-enviar').textContent = si && document.querySelectorAll('#modos input:checked').length === 1 ? 'Enviar mi opinión' : 'Quiero aportar';
+};
+$('modos').onchange = preguntar;
+$('f-modo').addEventListener('reset', () => setTimeout(preguntar));
+const irAOpinar = () => {
+  if (location.hash !== '#opinar') return;
+  opina.checked = true; preguntar();
+  $('f-modo').scrollIntoView({ block: 'start' }); $('o-mensaje').focus({ preventScroll: true });
+};
+addEventListener('hashchange', irAOpinar); addEventListener('load', () => setTimeout(irAOpinar, 50));
+document.querySelectorAll('a[href="#opinar"]').forEach(a => a.addEventListener('click', () => setTimeout(irAOpinar)));
 async function escribir(form, aviso, datos, asunto, gracias) {
   if (C.planilla) {
     try {
@@ -424,8 +442,8 @@ async function escribir(form, aviso, datos, asunto, gracias) {
 $('f-modo').onsubmit = e => {
   e.preventDefault();
   const modos = [...document.querySelectorAll('#modos input:checked')].map(x => x.value).join(', '), mensaje = $('o-mensaje').value.trim();
-  escribir(e.target, $('r-modo'), { nombre: $('o-nombre').value.trim(), email: $('o-correo').value.trim().toLowerCase(), origen: 'web: quiere aportar',
-    mas: [modos && 'Quiere aportar: ' + modos, mensaje].filter(Boolean).join('\n') }, 'quiero aportar', 'Gracias. Te escribimos a ese correo.');
+  escribir(e.target, $('r-modo'), { nombre: $('o-nombre').value.trim(), email: $('o-correo').value.trim().toLowerCase(), origen: opina.checked ? 'web: opinión' : 'web: quiere aportar',
+    mas: [modos && 'Quiere aportar: ' + modos, mensaje].filter(Boolean).join('\n') }, opina.checked ? 'mi opinión' : 'quiero aportar', opina.checked ? 'Gracias. Leemos todas las opiniones.' : 'Gracias. Te escribimos a ese correo.');
 };
 $('f-aviso').onsubmit = e => {
   e.preventDefault();
